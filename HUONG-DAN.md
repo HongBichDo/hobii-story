@@ -15,7 +15,7 @@ Trong bảng "Ảnh và chữ trên website":
 - Sửa chữ: cột **Nội dung**. Muốn tách đoạn thì xuống dòng một lần.
 - Không sửa cột **Mã**. Xóa hết ảnh hoặc chữ ở một dòng thì website quay về ảnh, chữ mặc định.
 
-Website tự cập nhật mỗi giờ, từ 6 giờ sáng đến 11 giờ đêm. Muốn thấy ngay: vào https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml, bấm **Run workflow** rồi bấm nút xanh **Run workflow**, chờ khoảng 2 phút.
+Website không tự cập nhật. Sửa xong trong Notion thì vào https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml, bấm **Run workflow** rồi bấm nút xanh **Run workflow**, chờ khoảng 2 phút.
 
 ## 1. Xem thử trên máy
 
@@ -105,11 +105,8 @@ Mỗi lần cập nhật, website tải ảnh trong Notion về, thu nhỏ rồi
 Website được lưu miễn phí trên GitHub.
 
 - Địa chỉ website: https://hongbichdo.com/ (link cũ hongbichdo.github.io/hobii-story vẫn tự chuyển sang)
-- Nút cập nhật ngay: https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml (bấm **Run workflow**, rồi bấm nút xanh **Run workflow**) Bài trong Notion lên website theo hai cách:
+- Nút cập nhật ngay: https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml (bấm **Run workflow**, rồi bấm nút xanh **Run workflow**) 
 
-- **Tự động mỗi ngày lúc 6 giờ sáng.** Không cần làm gì.
-- **Cập nhật ngay khi muốn:** vào GitHub, mở kho `hobii-story`, chọn mục **Actions**, chọn **Cập nhật website**, bấm **Run workflow** rồi bấm nút xanh **Run workflow** lần nữa. Khoảng 1 đến 2 phút sau website đổi. Làm được cả trên điện thoại (ứng dụng GitHub hoặc trình duyệt).
+Website không tự cập nhật. Mỗi khi sửa sách, bài viết, ảnh hay chữ trong Notion xong, vào GitHub, mở kho `hobii-story`, chọn mục **Actions**, chọn **Cập nhật website**, bấm **Run workflow** rồi bấm nút xanh **Run workflow** lần nữa. Khoảng 1 đến 2 phút sau website đổi. Làm được cả trên điện thoại (ứng dụng GitHub hoặc trình duyệt).
 
 Muốn ẩn một bài: đổi Trạng thái trong Notion về **Nháp**. Muốn xoá hẳn: xoá dòng đó. Bài sẽ biến khỏi website ở lần cập nhật tiếp theo.
-
-Lưu ý: nếu kho trên GitHub không có thay đổi gì trong 60 ngày, GitHub có thể tạm dừng lịch chạy mỗi ngày. Khi đó GitHub gửi thư báo, chỉ cần bấm "Enable workflow" trong mục Actions là chạy lại.
