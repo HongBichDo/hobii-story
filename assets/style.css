@@ -586,3 +586,13 @@ h1,h2,.statement .big,.book h3,.pg b{text-wrap:balance}
 @media (max-width:760px){.foot-nav{justify-content:center;gap:16px}}
 /* điện thoại: khung ảnh đầu trang cao hơn để thấy trọn ảnh dưới thanh menu */
 @media (max-width:760px){.hero-bg{height:96vw}}
+
+/* câu trích dẫn trên máy tính: chữ bên trái, ảnh hiện trọn bên phải */
+@media (min-width:900px){
+  .quote.has-img{justify-content:flex-start;text-align:left;min-height:540px}
+  .quote.has-img .quote-img{left:auto;width:52%}
+  .quote.has-img .quote-img img{object-position:50% 88%}
+  .quote.has-img::before{background:linear-gradient(90deg,var(--g9) 0%,var(--g9) 46%,rgba(36,73,59,.6) 52%,rgba(36,73,59,.12) 68%,transparent 85%)}
+  .quote.has-img .quote-in{width:50%;max-width:none;padding:84px 32px 84px clamp(40px,7vw,120px)}
+  .quote.has-img .quote-in p{font-size:clamp(28px,2.7vw,40px);margin:0}
+}
