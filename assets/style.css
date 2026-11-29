@@ -591,7 +591,7 @@ h1,h2,.statement .big,.book h3,.pg b{text-wrap:balance}
 @media (min-width:900px){
   .quote.has-img{justify-content:flex-start;text-align:left;min-height:540px}
   .quote.has-img .quote-img{left:auto;width:52%}
-  .quote.has-img .quote-img img{object-position:62% 50%}
+  .quote.has-img .quote-img img{object-position:50% 62%}
   .quote.has-img::before{background:linear-gradient(90deg,var(--g9) 0%,var(--g9) 46%,rgba(36,73,59,.6) 52%,rgba(36,73,59,.12) 68%,transparent 85%)}
   .quote.has-img .quote-in{width:50%;max-width:none;padding:84px 32px 84px clamp(40px,7vw,120px)}
   .quote.has-img .quote-in p{font-size:clamp(28px,2.7vw,40px);margin:0}
@@ -601,7 +601,7 @@ h1,h2,.statement .big,.book h3,.pg b{text-wrap:balance}
 @media (max-width:899px){
   .quote.has-img{flex-direction:column;justify-content:flex-start;min-height:0}
   .quote.has-img .quote-img{position:relative;inset:auto;order:2;width:100%;height:auto;aspect-ratio:4/3;z-index:-3;margin-top:-40px}
-  .quote.has-img .quote-img img{object-position:62% 50%}
+  .quote.has-img .quote-img img{object-position:50% 62%}
   .quote.has-img::before{background:linear-gradient(180deg,var(--g9) 0%,var(--g9) 52%,rgba(36,73,59,.5) 62%,transparent 80%)}
   .quote.has-img .quote-in{padding-bottom:0}
 }
