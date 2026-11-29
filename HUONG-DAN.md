@@ -1,5 +1,22 @@
 # HoBii Story: hướng dẫn dùng
 
+## Cách nhanh nhất: tự đổi mọi thứ trong Notion
+
+Không cần sửa tệp nào. Có 3 bảng trong Notion:
+
+- **HoBii Story - Sách và review**: thêm sách, viết review.
+- **HoBii Story - Bài viết**: viết bài cho Góc viết.
+- **HoBii Story - Ảnh và chữ trên website**: đổi ảnh bìa, ảnh câu trích dẫn, ảnh chân dung, 3 ô ảnh ở trang chủ, và sửa lời chào, khẩu hiệu, câu giới thiệu, câu trích dẫn, đoạn Về HoBii, giới thiệu thư viện.
+
+Trong bảng "Ảnh và chữ trên website":
+
+- Đổi ảnh: xóa ảnh cũ ở cột **Ảnh**, kéo ảnh mới vào. Ảnh iPhone cũng được.
+- Chọn phần ảnh được hiện: cột **Khung ảnh** (ví dụ "Sát phía dưới" nếu người ngồi ở phía dưới ảnh). Để trống thì website tự canh.
+- Sửa chữ: cột **Nội dung**. Muốn tách đoạn thì xuống dòng một lần.
+- Không sửa cột **Mã**. Xóa hết ảnh hoặc chữ ở một dòng thì website quay về ảnh, chữ mặc định.
+
+Website tự cập nhật mỗi giờ, từ 6 giờ sáng đến 11 giờ đêm. Muốn thấy ngay: vào https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml, bấm **Run workflow** rồi bấm nút xanh **Run workflow**, chờ khoảng 2 phút.
+
 ## 1. Xem thử trên máy
 
 Mở cửa sổ lệnh trong thư mục này và chạy:
@@ -27,7 +44,7 @@ Bỏ ảnh vào thư mục `assets/photos/` với đúng tên:
 | `viet.jpg` | Ô ảnh "Góc viết" trên trang chủ (không bắt buộc) |
 | `thuvien.jpg` | Ô ảnh "Thư viện" trên trang chủ (không bắt buộc) |
 
-**Tự thay ảnh:** chép ảnh mới vào `assets/photos/` với đúng tên ở bảng trên (đè lên ảnh cũ), rồi chạy `npm run dev`. Website tự nhận ra ảnh đã đổi.
+**Tự thay ảnh:** (cách dễ hơn là đổi trong bảng Notion "Ảnh và chữ trên website", xem đầu tệp) chép ảnh mới vào `assets/photos/` với đúng tên ở bảng trên (đè lên ảnh cũ), rồi chạy `npm run dev`. Website tự nhận ra ảnh đã đổi.
 
 **Tự chỉnh phần nào của ảnh được hiện:** mở `site.config.json`, tìm mục `focus`, điền vào ảnh cần chỉnh hai số phần trăm, ví dụ `"about": "50% 20%"`. Số thứ nhất là ngang (0% sát trái, 100% sát phải), số thứ hai là dọc (0% sát trên, 100% sát dưới). Muốn thấy phần trên của ảnh thì giảm số thứ hai. Để trống thì website tự lấy giữa ảnh.
 
