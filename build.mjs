@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { makeTemplates } from './lib/templates.mjs';
-import { loadFromNotion } from './lib/notion.mjs';
+import { loadFromNotion, loadSiteSettings } from './lib/notion.mjs';
 import { slugify } from './lib/util.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -84,6 +84,40 @@ for (const name of ['hero', 'quote', 'about', 'sach', 'viet', 'thuvien']) {
       photos[name] = await saveImage(p, `photo-${name}`, name === 'hero' ? 3200 : ['about', 'sach', 'viet', 'thuvien'].includes(name) ? 1000 : 1800);
       break;
     } catch {}
+  }
+}
+
+// ảnh và chữ HoBii tự đổi trong Notion (bảng "Ảnh và chữ trên website"), đè lên ảnh và chữ mặc định
+const FRAMES = {
+  'Giữa': '50% 50%', 'Lệch lên trên': '50% 30%', 'Sát phía trên': '50% 5%',
+  'Lệch xuống dưới': '50% 70%', 'Sát phía dưới': '50% 92%',
+  'Lệch sang trái': '25% 50%', 'Lệch sang phải': '75% 50%',
+};
+if (process.env.NOTION_TOKEN && process.env.NOTION_SITE_DB) {
+  try {
+    const site = await loadSiteSettings(process.env.NOTION_TOKEN, process.env.NOTION_SITE_DB);
+    cfg.focus = cfg.focus || {};
+    for (const name of ['hero', 'quote', 'about', 'sach', 'viet', 'thuvien']) {
+      const r = site[name];
+      if (!r) continue;
+      if (r.image) {
+        const img = await saveImage(r.image, `site-${name}:${r.imageKey}`, name === 'hero' ? 3200 : ['about', 'sach', 'viet', 'thuvien'].includes(name) ? 1000 : 1800);
+        if (img) photos[name] = img;
+      }
+      if (r.frame && FRAMES[r.frame]) cfg.focus[name] = FRAMES[r.frame];
+    }
+    const lines = (t) => t.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    const t = (k) => site[k]?.text;
+    if (t('loi-chao')) cfg.hero.greeting = t('loi-chao');
+    if (t('khau-hieu')) cfg.tagline = t('khau-hieu');
+    if (t('gioi-thieu')) cfg.hero.lines = lines(t('gioi-thieu'));
+    if (t('cau-trich-dan')) cfg.quote.text = t('cau-trich-dan');
+    if (t('nguoi-noi')) cfg.quote.by = t('nguoi-noi');
+    if (t('ve-hobii')) cfg.about.paragraphs = lines(t('ve-hobii'));
+    if (t('thu-vien')) cfg.library.intro = t('thu-vien');
+    console.log('Đã đọc bảng Ảnh và chữ trên website.');
+  } catch (e) {
+    console.warn(`  ! Không đọc được bảng Ảnh và chữ (${e.message}), dùng ảnh và chữ mặc định.`);
   }
 }
 
