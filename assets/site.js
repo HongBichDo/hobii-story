@@ -93,3 +93,49 @@
     });
   });
 })();
+
+// bộ đếm lượt xem (dịch vụ miễn phí Abacus, không cần tài khoản, không lưu thông tin người đọc)
+(function () {
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'hongbichdo-com';
+  var live = /(^|\.)hongbichdo\.com$/.test(location.hostname);
+  function call(kind, key) {
+    return fetch(API + '/' + kind + '/' + NS + '/' + key)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.value > 0 ? j.value : 0; })
+      .catch(function () { return null; });
+  }
+  // mỗi trang chỉ đếm một lần trong một lần ghé thăm; xem thử trên máy thì chỉ đọc số, không đếm
+  function count(key) {
+    var seen = 'dem:' + key + ':' + location.pathname;
+    var fresh = false;
+    try { fresh = live && !sessionStorage.getItem(seen); if (fresh) sessionStorage.setItem(seen, '1'); } catch (e) {}
+    return call(fresh ? 'hit' : 'get', key);
+  }
+  function fmt(n) { return Number(n).toLocaleString('vi-VN'); }
+  function show(el, n) { if (el && n) { el.querySelector('b').textContent = fmt(n); el.hidden = false; } }
+
+  var stats = document.querySelector('[data-stats]');
+  var total = document.querySelector('[data-views-total]');
+  (stats ? call('get', 'tong-luot-xem') : count('tong-luot-xem')).then(function (n) {
+    show(total, n);
+    var t = document.querySelector('[data-stats-total]');
+    if (t) t.textContent = n == null ? 'chưa lấy được' : fmt(n);
+  });
+  document.querySelectorAll('[data-views]').forEach(function (el) {
+    count(el.getAttribute('data-views')).then(function (n) { show(el, n); });
+  });
+
+  if (stats) {
+    var body = stats.querySelector('tbody');
+    var rows = Array.prototype.slice.call(body.rows);
+    Promise.all(rows.map(function (tr) {
+      return call('get', tr.getAttribute('data-key')).then(function (n) {
+        tr.dataset.n = n || 0;
+        tr.cells[2].textContent = n == null ? '?' : fmt(n || 0);
+      });
+    })).then(function () {
+      rows.sort(function (a, b) { return b.dataset.n - a.dataset.n; }).forEach(function (tr) { body.appendChild(tr); });
+    });
+  }
+})();

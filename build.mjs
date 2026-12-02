@@ -231,6 +231,7 @@ data.posts.forEach((p, i) => write(`viet/${p.slug}/index.html`, T.postPage(p, i)
 await write('thu-vien/index.html', T.libraryPage());
 await write('ve-hobii/index.html', T.aboutPage());
 await write('404.html', T.notFound());
+await write('thong-ke/index.html', T.statsPage(data.books, data.posts));
 
 await fs.cp(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), {
   recursive: true,
