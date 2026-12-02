@@ -600,3 +600,22 @@ h1,h2,.statement .big,.book h3,.pg b{text-wrap:balance}
   .quote.has-img .quote-img img{object-position:58% 75%}
   .quote.has-img::before{background:linear-gradient(180deg,rgba(36,73,59,.9) 0%,rgba(36,73,59,.78) 38%,rgba(36,73,59,.3) 62%,rgba(36,73,59,.05) 85%)}
 }
+
+/* khung "Mới đăng" gọn hơn: máy tính 3 ô bằng nhau, điện thoại dạng danh sách có ảnh nhỏ */
+.tcards,.tcards.n1,.tcards.n2{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}
+.tcard,.tcard:first-child,.tcards.n1 .tcard:first-child,.tcards.n2 .tcard,.tcards.n2 .tcard:first-child{grid-row:auto;min-height:0;aspect-ratio:4/3}
+.tcard h3,.tcard:first-child h3{font-size:clamp(19px,1.7vw,24px)}
+.tcard-in{padding:20px 22px 22px}
+.tcard .tag{margin-bottom:8px}
+@media (max-width:760px){
+  .latest{padding-top:44px}
+  .tcards,.tcards.n1,.tcards.n2{grid-template-columns:1fr;gap:12px}
+  .tcard,.tcard:first-child,.tcards.n1 .tcard:first-child,.tcards.n2 .tcard,.tcards.n2 .tcard:first-child{aspect-ratio:auto;flex-direction:row;align-items:center;gap:14px;padding:10px;color:var(--g9);background:#fff;border-radius:18px;box-shadow:0 10px 26px -20px rgba(36,73,59,.55)}
+  .tcard::before{display:none}
+  .tcard .media{position:relative;inset:auto;z-index:0;flex:0 0 92px;height:92px;border-radius:13px;overflow:hidden}
+  .tcard .media .ti{font-size:34px;color:#fff}
+  .tcard-in{padding:0;min-width:0}
+  .tcard .tag{background:var(--g1);color:var(--g7);backdrop-filter:none;margin-bottom:6px}
+  .tcard h3,.tcard:first-child h3{color:var(--g9);font-size:17px;line-height:1.35}
+  .tcard .when{margin-top:4px;opacity:.7}
+}
