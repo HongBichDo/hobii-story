@@ -90,7 +90,7 @@ for (const name of ['hero', 'quote', 'about', 'sach', 'viet', 'thuvien']) {
 // ảnh và chữ HoBii tự đổi trong Notion (bảng "Ảnh và chữ trên website"), đè lên ảnh và chữ mặc định
 const FRAMES = {
   'Giữa': '50% 50%', 'Lệch lên trên': '50% 30%', 'Sát phía trên': '50% 5%',
-  'Lệch xuống dưới': '50% 70%', 'Sát phía dưới': '50% 92%',
+  'Lệch xuống dưới': '50% 80%', 'Sát phía dưới': '50% 92%',
   'Lệch sang trái': '25% 50%', 'Lệch sang phải': '75% 50%',
 };
 if (process.env.NOTION_TOKEN && process.env.NOTION_SITE_DB) {
