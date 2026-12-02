@@ -1,9 +1,12 @@
 # Cập nhật website HoBii Story từ Notion
+# - Tự chạy mỗi sáng lúc 6 giờ (giờ Việt Nam) để đăng bài đã tới Ngày
 # - Bấm "Run workflow" trong mục Actions để cập nhật ngay
 # - Tự chạy khi có thay đổi mã nguồn
 name: Cập nhật website
 
 on:
+  schedule:
+    - cron: '0 23 * * *'   # 23 giờ UTC = 6 giờ sáng giờ Việt Nam
   workflow_dispatch:
   push:
     branches: [main]

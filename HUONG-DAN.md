@@ -15,7 +15,7 @@ Trong bảng "Ảnh và chữ trên website":
 - Sửa chữ: cột **Nội dung**. Muốn tách đoạn thì xuống dòng một lần.
 - Không sửa cột **Mã**. Xóa hết ảnh hoặc chữ ở một dòng thì website quay về ảnh, chữ mặc định.
 
-Website không tự cập nhật. Sửa xong trong Notion thì vào https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml, bấm **Run workflow** rồi bấm nút xanh **Run workflow**, chờ khoảng 2 phút.
+Mỗi sáng lúc 6 giờ website tự cập nhật một lần: bài có Trạng thái Đăng và đã tới Ngày sẽ tự lên. Muốn thấy thay đổi ngay thì vào https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml, bấm **Run workflow** rồi bấm nút xanh **Run workflow**, chờ khoảng 2 phút.
 
 ## 1. Xem thử trên máy
 
@@ -107,6 +107,8 @@ Website được lưu miễn phí trên GitHub.
 - Địa chỉ website: https://hongbichdo.com/ (link cũ hongbichdo.github.io/hobii-story vẫn tự chuyển sang)
 - Nút cập nhật ngay: https://github.com/HongBichDo/hobii-story/actions/workflows/cap-nhat-website.yml (bấm **Run workflow**, rồi bấm nút xanh **Run workflow**) 
 
-Website không tự cập nhật. Mỗi khi sửa sách, bài viết, ảnh hay chữ trong Notion xong, vào GitHub, mở kho `hobii-story`, chọn mục **Actions**, chọn **Cập nhật website**, bấm **Run workflow** rồi bấm nút xanh **Run workflow** lần nữa. Khoảng 1 đến 2 phút sau website đổi. Làm được cả trên điện thoại (ứng dụng GitHub hoặc trình duyệt).
+Mỗi sáng lúc 6 giờ website tự cập nhật: bài nào có Trạng thái **Đăng** và đã tới **Ngày** thì tự lên (để trống Ngày thì lên ngay lần cập nhật tới). Muốn thấy thay đổi ngay, vào GitHub, mở kho `hobii-story`, chọn mục **Actions**, chọn **Cập nhật website**, bấm **Run workflow** rồi bấm nút xanh **Run workflow** lần nữa. Khoảng 1 đến 2 phút sau website đổi. Làm được cả trên điện thoại (ứng dụng GitHub hoặc trình duyệt).
 
 Muốn ẩn một bài: đổi Trạng thái trong Notion về **Nháp**. Muốn xoá hẳn: xoá dòng đó. Bài sẽ biến khỏi website ở lần cập nhật tiếp theo.
+
+Lưu ý: nếu kho trên GitHub không có thay đổi gì trong 60 ngày, GitHub có thể tạm dừng lịch chạy mỗi sáng. Khi đó GitHub gửi thư báo, chỉ cần vào mục Actions bấm "Enable workflow" là chạy lại.
