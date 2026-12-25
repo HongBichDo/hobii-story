@@ -233,6 +233,23 @@ await write('ve-hobii/index.html', T.aboutPage());
 await write('404.html', T.notFound());
 await write('thong-ke/index.html', T.statsPage(data.books, data.posts));
 
+// bản đồ website và lời dặn cho Google: liệt kê mọi trang công khai, chặn trang thống kê
+{
+  const site = (cfg.siteUrl || '').replace(/\/$/, '');
+  const day = (d) => (d || '').slice(0, 10);
+  const newest = [...data.books, ...data.posts].map((x) => day(x.date)).sort().pop() || '';
+  const urls = [
+    ['/', newest], ['/sach/', newest], ['/viet/', newest], ['/thu-vien/', ''], ['/ve-hobii/', ''],
+    ...data.books.map((b) => [`/sach/${b.slug}/`, day(b.date)]),
+    ...data.posts.map((p) => [`/viet/${p.slug}/`, day(p.date)]),
+  ];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map(([p, d]) => `  <url><loc>${site}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`)
+    .join('\n')}\n</urlset>\n`;
+  await write('sitemap.xml', xml);
+  await write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /thong-ke/\n\nSitemap: ${site}/sitemap.xml\n`);
+}
+
 await fs.cp(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), {
   recursive: true,
   filter: (src) => !src.includes(`${path.sep}photos`),
