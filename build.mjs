@@ -247,6 +247,8 @@ await write('thong-ke/index.html', T.statsPage(data.books, data.posts));
     .map(([p, d]) => `  <url><loc>${site}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`)
     .join('\n')}\n</urlset>\n`;
   await write('sitemap.xml', xml);
+  // tệp xác minh chủ website của Google Search Console: không được xoá
+  await write('google42ba687831c13c6b.html', 'google-site-verification: google42ba687831c13c6b.html');
   await write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /thong-ke/\n\nSitemap: ${site}/sitemap.xml\n`);
 }
 
